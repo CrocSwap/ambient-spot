@@ -7,10 +7,8 @@ import { favePoolsMethodsIF, useFavePools } from '../App/hooks/useFavePools';
 import { skipConfirmIF, useSkipConfirm } from '../App/hooks/useSkipConfirm';
 import { SlippageMethodsIF, useSlippage } from '../App/hooks/useSlippage';
 import { IS_LOCAL_ENV } from '../ambient-utils/constants';
-import { getMoneynessRankByAddr } from '../ambient-utils/dataLayer';
-import { AppStateContext } from './AppStateContext';
+import { getMoneynessRank } from '../ambient-utils/dataLayer';
 import { TradeDataContext } from './TradeDataContext';
-import { TradeTokenContext } from './TradeTokenContext';
 
 export interface UserPreferenceContextIF {
     favePools: favePoolsMethodsIF;
@@ -38,26 +36,19 @@ export const UserPreferenceContextProvider = (props: {
     children: React.ReactNode;
 }) => {
     const {
-        activeNetwork: { chainId },
-    } = useContext(AppStateContext);
-    const {
-        baseToken: { address: baseTokenAddress },
-        quoteToken: { address: quoteTokenAddress },
-    } = useContext(TradeTokenContext);
+        tokenA,
+        tokenB,
+        baseToken,
+        quoteToken,
+        setDenomInBase,
+        isDenomBase,
+        didUserFlipDenom,
+    } = useContext(TradeDataContext);
 
-    const { tokenA, tokenB, setDenomInBase, isDenomBase, didUserFlipDenom } =
-        useContext(TradeDataContext);
-
-    const isBaseTokenMoneynessGreaterOrEqual: boolean = useMemo(() => {
-        if (baseTokenAddress && quoteTokenAddress) {
-            return (
-                getMoneynessRankByAddr(baseTokenAddress, chainId) -
-                    getMoneynessRankByAddr(quoteTokenAddress, chainId) >=
-                0
-            );
-        }
-        return false;
-    }, [baseTokenAddress, quoteTokenAddress, chainId]);
+    const isBaseTokenMoneynessGreaterOrEqual =
+        getMoneynessRank(baseToken.symbol) -
+            getMoneynessRank(quoteToken.symbol) >=
+        0;
 
     function updateDenomIsInBase() {
         // we need to know if the denom token is base or quote

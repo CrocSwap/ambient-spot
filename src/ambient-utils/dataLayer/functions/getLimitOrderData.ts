@@ -11,7 +11,7 @@ import { Provider } from 'ethers';
 import { FetchContractDetailsFn, TokenPriceFn } from '../../api';
 import { CACHE_UPDATE_FREQ_IN_MS } from '../../constants';
 import { LimitOrderIF, LimitOrderServerIF, PoolIF, TokenIF } from '../../types';
-import { getMoneynessRankByAddr } from './getMoneynessRank';
+import { getMoneynessRank } from './getMoneynessRank';
 import { getPositionHash } from './getPositionHash';
 import { SpotPriceFn } from './querySpotPrice';
 
@@ -310,8 +310,8 @@ export const getLimitOrderData = async (
     newOrder.quoteUsdPrice = quotePrice;
 
     newOrder.isBaseTokenMoneynessGreaterOrEqual =
-        getMoneynessRankByAddr(baseTokenAddress, chainId) -
-            getMoneynessRankByAddr(quoteTokenAddress, chainId) >=
+        getMoneynessRank(newOrder.baseSymbol) -
+            getMoneynessRank(newOrder.quoteSymbol) >=
         0;
 
     const totalBaseLiq =
