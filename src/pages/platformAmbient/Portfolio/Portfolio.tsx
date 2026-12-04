@@ -41,7 +41,19 @@ interface propsIF {
     specificTab?: string;
 }
 
+// React Router keeps Portfolio mounted across /:address changes, so the
+// invalid-address redirect must live outside the component that owns the hooks
 function Portfolio(props: propsIF) {
+    const { address } = useParams();
+    const isValidAddress =
+        address === undefined ||
+        address.endsWith('.eth') ||
+        (address.startsWith('0x') && address.length == 42);
+    if (!isValidAddress) return <Navigate to='/404' replace />;
+    return <PortfolioPage {...props} />;
+}
+
+function PortfolioPage(props: propsIF) {
     const { isLevelsPage, isRanksPage, isViewMoreActive, specificTab } = props;
 
     const {
@@ -76,9 +88,6 @@ function Portfolio(props: propsIF) {
     const isAddressEns = addressFromParams?.endsWith('.eth');
     const isAddressHex =
         addressFromParams?.startsWith('0x') && addressFromParams?.length == 42;
-
-    if (addressFromParams && !isAddressEns && !isAddressHex)
-        return <Navigate to='/404' replace />;
 
     const [resolvedAddress, setResolvedAddress] = useState<string | undefined>(
         undefined,
