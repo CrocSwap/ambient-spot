@@ -12,7 +12,6 @@ import { isWrappedNativeToken } from '../../../../ambient-utils/dataLayer';
 import { PoolIF, TokenIF } from '../../../../ambient-utils/types';
 import { ChainDataContext } from '../../../../contexts';
 import { dexTokenData } from '../../../../pages/platformAmbient/Explore/useTokenStats';
-import useIsPWA from '../../../../utils/hooks/useIsPWA';
 import { useVirtualRowWindow } from '../../../../utils/hooks/useVirtualRowWindow';
 import useMediaQuery from '../../../../utils/hooks/useMediaQuery';
 import TooltipComponent from '../../TooltipComponent/TooltipComponent';
@@ -57,8 +56,6 @@ function DexTokens(props: propsIF) {
     } = props;
 
     const { activePoolList } = useContext(ChainDataContext);
-
-    const isPWA = useIsPWA();
 
     const sortedTokens: sortedDexTokensIF = useSortedDexTokens(dexTokens);
 
@@ -242,10 +239,7 @@ function DexTokens(props: propsIF) {
     ));
 
     return (
-        <div
-            className={styles.mainContainer}
-            style={{ marginBottom: isPWA ? '0' : '50px' }}
-        >
+        <div className={styles.mainContainer}>
             <ExploreToggle view={view} handleToggle={handleToggle} />
 
             {headerDisplay}

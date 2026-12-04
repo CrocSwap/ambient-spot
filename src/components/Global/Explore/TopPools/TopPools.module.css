@@ -9,7 +9,10 @@
     overflow-x: auto;
     position: relative;
 
-    height: calc(100dvh - 64px);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     overflow-y: hidden;
     background: var(--dark1);
     border: 1px solid var(--dark3);
@@ -58,9 +61,8 @@
     /* justify-content: center; */
 }
 .contentContainer {
-    height: calc(
-        100% - 64px
-    ); /* Adjust this value based on your header's height */
+    flex: 1;
+    min-height: 0;
     overflow-y: auto; /* Make only the content scrollable */
     scrollbar-gutter: stable; /* This will keep the layout stable when the scrollbar appears */
     overflow-x: hidden;
