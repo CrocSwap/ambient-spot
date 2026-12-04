@@ -1,6 +1,3 @@
-import ambientTokenList from '../../constants/ambient-token-list.json';
-import testnetTokenList from '../../constants/testnet-token-list.json';
-
 export const getTranslatedSymbol = (tokenSymbol: string) =>
     tokenSymbol?.toUpperCase() === 'USD+'
         ? 'USDPLUS'
@@ -78,22 +75,4 @@ export const getMoneynessRank = (tokenSymbol: string): number => {
     const rank =
         moneynessRank[translatedSymbol as keyof typeof moneynessRank] ?? 0;
     return rank;
-};
-
-export const getMoneynessRankByAddr = (
-    tokenAddress: string,
-    chainId: string,
-): number => {
-    let moneynessRank = 0;
-    ambientTokenList.tokens.concat(testnetTokenList.tokens).forEach((token) => {
-        if (
-            token.address.toLowerCase() === tokenAddress.toLowerCase() &&
-            token.chainId === Number(chainId)
-        ) {
-            const translatedSymbol = getTranslatedSymbol(token.symbol);
-
-            moneynessRank = getMoneynessRank(translatedSymbol);
-        }
-    });
-    return moneynessRank;
 };

@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import {
     getFormattedNumber,
-    getMoneynessRankByAddr,
+    getMoneynessRank,
     getSymbols,
     getUnicodeCharacter,
 } from '../../../../ambient-utils/dataLayer';
@@ -20,14 +20,8 @@ export default function SidebarRangePositionsCard(props: propsIF) {
     const { position, handleClick } = props;
     const { isTradeDollarizationEnabled } = useContext(PoolContext);
 
-    const baseTokenMoneyness = getMoneynessRankByAddr(
-        position.base,
-        position.chainId,
-    );
-    const quoteTokenMoneyness = getMoneynessRankByAddr(
-        position.quote,
-        position.chainId,
-    );
+    const baseTokenMoneyness = getMoneynessRank(position.baseSymbol);
+    const quoteTokenMoneyness = getMoneynessRank(position.quoteSymbol);
 
     const isDenomBase = baseTokenMoneyness < quoteTokenMoneyness;
 

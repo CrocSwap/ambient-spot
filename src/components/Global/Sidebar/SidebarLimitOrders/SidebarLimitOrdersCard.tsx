@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import {
     getFormattedNumber,
     getLimitPriceForSidebar,
-    getMoneynessRankByAddr,
+    getMoneynessRank,
 } from '../../../../ambient-utils/dataLayer';
 import { LimitOrderIF } from '../../../../ambient-utils/types';
 import { PoolContext } from '../../../../contexts/PoolContext';
@@ -19,14 +19,8 @@ export default function SidebarLimitOrdersCard(props: propsIF) {
     const { tokens } = useContext(TokenContext);
     const { isTradeDollarizationEnabled } = useContext(PoolContext);
 
-    const baseTokenMoneyness = getMoneynessRankByAddr(
-        order.base,
-        order.chainId,
-    );
-    const quoteTokenMoneyness = getMoneynessRankByAddr(
-        order.quote,
-        order.chainId,
-    );
+    const baseTokenMoneyness = getMoneynessRank(order.baseSymbol);
+    const quoteTokenMoneyness = getMoneynessRank(order.quoteSymbol);
 
     const isDenomBase = baseTokenMoneyness < quoteTokenMoneyness;
 

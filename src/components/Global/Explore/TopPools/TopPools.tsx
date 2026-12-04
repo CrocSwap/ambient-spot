@@ -7,7 +7,6 @@ import {
     useRef,
 } from 'react';
 import { PoolIF } from '../../../../ambient-utils/types';
-import useIsPWA from '../../../../utils/hooks/useIsPWA';
 import { useVirtualRowWindow } from '../../../../utils/hooks/useVirtualRowWindow';
 import useMediaQuery from '../../../../utils/hooks/useMediaQuery';
 import TooltipComponent from '../../TooltipComponent/TooltipComponent';
@@ -52,7 +51,6 @@ function TopPools(props: propsIF) {
         handleToggle,
     } = props;
 
-    const isPWA = useIsPWA();
     // logic to take raw pool list and sort them based on user input
     const sortedPools: SortedPoolMethodsIF = useSortedPools(allPools);
     const desktopView = useMediaQuery('(min-width: 768px)');
@@ -212,10 +210,7 @@ function TopPools(props: propsIF) {
     ));
 
     return (
-        <div
-            className={styles.mainContainer}
-            style={{ marginBottom: isPWA ? '0' : '50px' }}
-        >
+        <div className={styles.mainContainer}>
             <ExploreToggle view={view} handleToggle={handleToggle} />
             {headerDisplay}
             <div

@@ -5,6 +5,7 @@ import { MdAccountBox, MdOutlineExplore } from 'react-icons/md';
 import { RiHome4Fill, RiSwapBoxFill } from 'react-icons/ri';
 import { Link, useLocation } from 'react-router-dom';
 import { formSlugForPairParams } from '../../../../App/functions/urlSlugs';
+import { CHAT_ENABLED } from '../../../../ambient-utils/constants';
 import { chainNumToString } from '../../../../ambient-utils/dataLayer';
 import { TradeDataContext } from '../../../../contexts/TradeDataContext';
 import styles from './SidebarFooter.module.css';
@@ -57,7 +58,15 @@ function SidebarFooter() {
             icon: MdOutlineExplore,
         },
         { title: 'Account', destination: '/account/', icon: MdAccountBox },
-        { title: 'Chat', destination: '/chat/', icon: BsFillChatDotsFill },
+        ...(CHAT_ENABLED
+            ? [
+                  {
+                      title: 'Chat',
+                      destination: '/chat/',
+                      icon: BsFillChatDotsFill,
+                  },
+              ]
+            : []),
     ];
     return (
         <div

@@ -5,6 +5,7 @@ import SnackbarComponent from '../components/Global/SnackbarComponent/SnackbarCo
 import PageHeader from './components/PageHeader/PageHeader';
 import FogoPresaleBanner from './components/FogoPresaleBanner/FogoPresaleBanner';
 
+import { CHAT_ENABLED } from '../ambient-utils/constants';
 import ChatPanel from '../components/Chat/ChatPanel';
 import AppOverlay from '../components/Global/AppOverlay/AppOverlay';
 import { AppStateContext } from '../contexts/AppStateContext';
@@ -61,7 +62,8 @@ export default function App() {
         R: 'trade/pool',
         L: 'trade/limit',
         P: '/account',
-        C: '/chat',
+        // CHAT_ENABLED is a build-time constant, so the hook count is stable
+        ...(CHAT_ENABLED && { C: '/chat' }),
     };
     Object.entries(routeShortcuts).forEach(([key, route]) => {
         useKeyboardShortcuts({ modifierKeys: ['Shift'], key }, () => {

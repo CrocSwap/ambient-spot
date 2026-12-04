@@ -18,7 +18,7 @@ import {
     TokenIF,
 } from '../../types';
 import { getFormattedNumber } from './getFormattedNumber';
-import { getMoneynessRankByAddr } from './getMoneynessRank';
+import { getMoneynessRank } from './getMoneynessRank';
 import { getPositionHash } from './getPositionHash';
 import { SpotPriceFn } from './querySpotPrice';
 
@@ -156,8 +156,8 @@ export const getPositionData = async (
     const upperPriceNonDisplay = tickToPrice(position.askTick);
 
     newPosition.isBaseTokenMoneynessGreaterOrEqual =
-        getMoneynessRankByAddr(baseTokenAddress, position.chainId) -
-            getMoneynessRankByAddr(quoteTokenAddress, position.chainId) >=
+        getMoneynessRank(newPosition.baseSymbol) -
+            getMoneynessRank(newPosition.quoteSymbol) >=
         0;
 
     newPosition.baseUsdPrice = basePrice;
