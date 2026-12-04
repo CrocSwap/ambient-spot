@@ -12,6 +12,7 @@ import {
     checkEoaHexAddress,
     someSupportedNetworkIsVaultSupportedNetwork,
 } from '../../../ambient-utils/dataLayer';
+import { CHAT_ENABLED } from '../../../ambient-utils/constants';
 import { TradeDataContext } from '../../../contexts/TradeDataContext';
 import styles from './FooterNav.module.css';
 
@@ -67,7 +68,7 @@ const FooterNav: React.FC = React.memo(() => {
             title: 'Chat',
             destination: '/chat/',
             icon: RiChat3Line,
-            shouldDisplay: true,
+            shouldDisplay: CHAT_ENABLED,
         },
     ];
 

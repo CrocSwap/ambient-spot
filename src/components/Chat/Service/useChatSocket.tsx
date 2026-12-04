@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
 /* eslint-disable @typescript-eslint/no-explicit-any  */
 
+import { CHAIN_SPECS } from '@crocswap-libs/sdk/dist/constants';
 import {
     Dispatch,
     SetStateAction,
@@ -641,8 +642,20 @@ const useChatSocket = (
         }
     };
 
+    // the backend stores unvalidated records (scanner probes, QA payloads).
+    // renderers require walletID and pass any non-empty chainId to the
+    // SDK's throwing lookupChain, so enforce both invariants here
     const assignMessages = (messages: Message[]) => {
-        setMessages(messages.filter((m) => m != null));
+        setMessages(
+            messages
+                .filter((m) => m != null && m.walletID)
+                .map((m) =>
+                    !m.chainId ||
+                    Object.hasOwn(CHAIN_SPECS, m.chainId.toLowerCase())
+                        ? m
+                        : { ...m, chainId: '' },
+                ),
+        );
     };
 
     return {

@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { IS_LOCAL_ENV } from '../ambient-utils/constants';
+import { CHAT_ENABLED, IS_LOCAL_ENV } from '../ambient-utils/constants';
 import ChatPanel from '../components/Chat/ChatPanel';
 import { ChainDataContext } from '../contexts';
 import { CrocEnvContext } from '../contexts/CrocEnvContext';
@@ -68,14 +68,22 @@ const PlatformAmbientRoutes: React.FC = () => {
                 path='trade/reposition'
                 element={<Navigate to={defaultUrlParams.pool} replace />}
             />
-            <Route
-                path='chat'
-                element={<ChatPanel isFullScreen={true} appPage={true} />}
-            />
-            <Route
-                path='chat/:params'
-                element={<ChatPanel isFullScreen={true} appPage={true} />}
-            />
+            {CHAT_ENABLED && (
+                <>
+                    <Route
+                        path='chat'
+                        element={
+                            <ChatPanel isFullScreen={true} appPage={true} />
+                        }
+                    />
+                    <Route
+                        path='chat/:params'
+                        element={
+                            <ChatPanel isFullScreen={true} appPage={true} />
+                        }
+                    />
+                </>
+            )}
             <Route path='initpool/:params' element={<InitPool />} />
             <Route path='account' element={<Portfolio />} />
             <Route

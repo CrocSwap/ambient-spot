@@ -53,7 +53,7 @@ export const CHAT_BACKEND_WSS_URL =
 export const CHAT_ENABLED =
     import.meta.env.VITE_CHAT_IS_ENABLED !== undefined
         ? import.meta.env.VITE_CHAT_IS_ENABLED.toLowerCase() === 'true'
-        : true;
+        : false;
 
 export const L1_GAS_CALC_ENABLED =
     import.meta.env.VITE_L1_GAS_CALC_ENABLED !== undefined
