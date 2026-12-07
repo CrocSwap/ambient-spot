@@ -12,7 +12,7 @@
         "@mui/material": "^9.6.0",
         "@plausible-analytics/tracker": "^0.4.7",
         "@reown/appkit": "^1.8.24",
-        "@reown/appkit-adapter-ethers": "^1.8.24",
+        "@reown/appkit-adapter-ethers": "^2.0.0",
         "d3": "^7.9.2",
         "d3fc": "^15.2.13",
         "emoji-picker-react": "^5.1.4",
