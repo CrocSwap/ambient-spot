@@ -11,7 +11,7 @@
         "@emotion/styled": "^11.14.1",
         "@mui/material": "^9.6.0",
         "@plausible-analytics/tracker": "^0.4.7",
-        "@reown/appkit": "^1.8.24",
+        "@reown/appkit": "^2.0.0",
         "@reown/appkit-adapter-ethers": "^1.8.24",
         "d3": "^7.9.2",
         "d3fc": "^15.2.13",
