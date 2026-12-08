@@ -545,11 +545,12 @@ async function expandTokenStats(
                   (p) => p?.usdPrice || 0.0,
               );
 
-    // Await both promises in parallel
+    // A token whose decimals() or price lookup fails (e.g. spam contracts that
+    // revert) contributes nothing, rather than dropping the whole chain total.
     const [decimals, usdPrice] = await Promise.all([
         decimalsPromise,
         usdPricePromise,
-    ]);
+    ]).catch(() => [0, 0]);
 
     // Calculate multiplier once
     const mult = (usdPrice || 0) / Math.pow(10, decimals || 0);
