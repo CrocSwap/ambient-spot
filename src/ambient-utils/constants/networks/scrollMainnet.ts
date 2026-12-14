@@ -117,6 +117,9 @@ export const scrollMainnet: NetworkIF = {
     displayName: 'Scroll',
     tokenPriceQueryAssetPlatform: 'scroll',
     vaultsEnabled: true,
+    // swap, cold and long proxies were removed from the DEX; only the
+    // liquidity path (withdrawals) remains installed
+    swapAndMintDisabled: true,
     tempestApiNetworkName: 'scroll',
     topPools,
     priorityPool: [SCROLL_TOKENS['USDQ'], SCROLL_TOKENS['USDC']],

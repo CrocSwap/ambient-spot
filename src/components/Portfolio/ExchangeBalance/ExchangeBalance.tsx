@@ -10,6 +10,7 @@ import closeSidebarImage from '../../../assets/images/sidebarImages/closeSidebar
 import depositImage from '../../../assets/images/sidebarImages/deposit.svg';
 import transferImage from '../../../assets/images/sidebarImages/transfer.svg';
 import withdrawImage from '../../../assets/images/sidebarImages/withdraw.svg';
+import { AppStateContext } from '../../../contexts/AppStateContext';
 import { ChainDataContext } from '../../../contexts/ChainDataContext';
 import { CrocEnvContext } from '../../../contexts/CrocEnvContext';
 import IconWithTooltip from '../../Global/IconWithTooltip/IconWithTooltip';
@@ -41,6 +42,9 @@ export default function ExchangeBalance(props: propsIF) {
     } = props;
 
     const { mainnetProvider } = useContext(CrocEnvContext);
+    const {
+        activeNetwork: { swapAndMintDisabled, displayName },
+    } = useContext(AppStateContext);
 
     const { soloToken: selectedToken } = useContext(TradeDataContext);
 
@@ -274,21 +278,23 @@ export default function ExchangeBalance(props: propsIF) {
         <div className={styles.portfolio_motion_container}>
             <div className={styles.portfolio_motion_sub_container} id='subcont'>
                 <div className={styles.tab_component_container}>
-                    {(!fullLayoutActive || isModalView) && (
-                        <TabComponent
-                            data={accountData}
-                            rightTabOptions={false}
-                            isModalView={isModalView}
-                            shouldSyncWithTradeModules={false}
-                        />
-                    )}
+                    {(!fullLayoutActive || isModalView) &&
+                        !swapAndMintDisabled && (
+                            <TabComponent
+                                data={accountData}
+                                rightTabOptions={false}
+                                isModalView={isModalView}
+                                shouldSyncWithTradeModules={false}
+                            />
+                        )}
                     {!isModalView && exchangeControl}
                 </div>
             </div>
             {(!fullLayoutActive || isModalView) && (
                 <p className={styles.portfolio_info_text}>
-                    Collateral deposited into the Ambient Finance exchange can
-                    be traded at lower gas costs and withdrawn at any time.
+                    {swapAndMintDisabled
+                        ? `Exchange balance deposits, withdrawals and transfers are currently unavailable on ${displayName}.`
+                        : 'Collateral deposited into the Ambient Finance exchange can be traded at lower gas costs and withdrawn at any time.'}
                 </p>
             )}
         </div>

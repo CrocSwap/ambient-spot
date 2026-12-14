@@ -82,6 +82,7 @@ export const swellSepolia: NetworkIF = {
     displayName: 'Swell Testnet',
     tokenPriceQueryAssetPlatform: undefined,
     vaultsEnabled: false,
+    swapAndMintDisabled: false,
     tempestApiNetworkName: '',
     fastLaneProtectionEnabled: false,
     topPools: [

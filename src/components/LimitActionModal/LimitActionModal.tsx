@@ -41,7 +41,7 @@ export default function LimitActionModal(props: propsIF) {
     const { crocEnv, provider } = useContext(CrocEnvContext);
 
     const {
-        activeNetwork: { poolIndex, chainId },
+        activeNetwork: { poolIndex, chainId, swapAndMintDisabled, displayName },
     } = useContext(AppStateContext);
 
     const {
@@ -526,13 +526,18 @@ export default function LimitActionModal(props: propsIF) {
                         <Button
                             idForDOM='claim_remove_limit_button'
                             title={
-                                currentLiquidity === undefined
-                                    ? '...'
-                                    : type === 'Remove'
-                                      ? 'Remove Limit Order'
-                                      : 'Claim Limit Order'
+                                swapAndMintDisabled
+                                    ? `Limit orders are currently unavailable on ${displayName}`
+                                    : currentLiquidity === undefined
+                                      ? '...'
+                                      : type === 'Remove'
+                                        ? 'Remove Limit Order'
+                                        : 'Claim Limit Order'
                             }
-                            disabled={currentLiquidity === undefined}
+                            disabled={
+                                swapAndMintDisabled ||
+                                currentLiquidity === undefined
+                            }
                             action={type === 'Remove' ? removeFn : claimFn}
                             flat={true}
                         />

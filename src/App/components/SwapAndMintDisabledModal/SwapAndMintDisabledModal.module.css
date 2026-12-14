@@ -1,0 +1,16 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    background: var(--dark1);
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.container p {
+    color: var(--text1);
+    font-size: var(--header-size);
+    line-height: 22px;
+}

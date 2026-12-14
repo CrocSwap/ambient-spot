@@ -1,4 +1,4 @@
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import SnackbarComponent from '../components/Global/SnackbarComponent/SnackbarComponent';
 
@@ -11,9 +11,11 @@ import AppOverlay from '../components/Global/AppOverlay/AppOverlay';
 import { AppStateContext } from '../contexts/AppStateContext';
 import { BrandContext } from '../contexts/BrandContext';
 import { SidebarContext } from '../contexts/SidebarContext';
+import { UserDataContext } from '../contexts/UserDataContext';
 import './App.css';
 import GlobalPopup from './components/GlobalPopup/GlobalPopup';
 import GateWalletModal from './components/WalletModal/GateWalletModal';
+import SwapAndMintDisabledModal from './components/SwapAndMintDisabledModal/SwapAndMintDisabledModal';
 import useKeyboardShortcuts from './hooks/useKeyboardShortcuts';
 import useKeyPress from './hooks/useKeyPress';
 
@@ -42,7 +44,18 @@ export default function App() {
         },
         walletModal: { isOpen: isWalletModalOpen },
         appHeaderDropdown,
+        activeNetwork,
     } = useContext(AppStateContext);
+    const { isUserConnected } = useContext(UserDataContext);
+    // chain the user dismissed the notice on; switching chains shows it again
+    const [disabledNoticeDismissedChain, setDisabledNoticeDismissedChain] =
+        useState<string>();
+    const showSwapAndMintDisabledModal =
+        activeNetwork.swapAndMintDisabled &&
+        isUserConnected &&
+        (currentLocation.startsWith('/swap') ||
+            currentLocation.startsWith('/trade')) &&
+        disabledNoticeDismissedChain !== activeNetwork.chainId;
     const { platformName, skin } = useContext(BrandContext);
     const {
         sidebar: { toggle: toggleSidebar },
@@ -158,6 +171,16 @@ export default function App() {
                 {location.pathname !== '/' && <PageHeader />}
                 <RouteRenderer platformName={platformName} />
                 {isWalletModalOpen && <GateWalletModal />}
+                {showSwapAndMintDisabledModal && (
+                    <SwapAndMintDisabledModal
+                        networkName={activeNetwork.displayName}
+                        onClose={() =>
+                            setDisabledNoticeDismissedChain(
+                                activeNetwork.chainId,
+                            )
+                        }
+                    />
+                )}
             </FlexContainer>
 
             <GlobalPopup data-theme={skin.active} />
