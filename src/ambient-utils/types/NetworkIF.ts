@@ -30,6 +30,7 @@ export interface NetworkIF {
     displayName: string;
     tokenPriceQueryAssetPlatform: string | undefined;
     vaultsEnabled: boolean;
+    swapAndMintDisabled: boolean;
     tempestApiNetworkName: string;
     chainSpec: ChainSpec;
     getGasPriceInGwei: (provider?: Provider) => Promise<number | undefined>;

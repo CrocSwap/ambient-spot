@@ -108,6 +108,7 @@ export const plumeMainnet: NetworkIF = {
     displayName: 'Plume',
     tokenPriceQueryAssetPlatform: 'plume',
     vaultsEnabled: true,
+    swapAndMintDisabled: false,
     tempestApiNetworkName: 'plume',
     topPools,
     getGasPriceInGwei,

@@ -113,6 +113,9 @@ export const ethereumMainnet: NetworkIF = {
     displayName: 'Ethereum',
     tokenPriceQueryAssetPlatform: 'ethereum',
     vaultsEnabled: true,
+    // swap, cold and long proxies were removed from the DEX; only the
+    // liquidity path (withdrawals) remains installed
+    swapAndMintDisabled: true,
     tempestApiNetworkName: 'ethereum',
     topPools,
     getGasPriceInGwei,

@@ -58,7 +58,7 @@ function RangeActionModal(props: propsIF) {
     const posHash = getPositionHash(position);
 
     const {
-        activeNetwork: { gcgo, chainId, poolIndex },
+        activeNetwork: { gcgo, chainId, poolIndex, swapAndMintDisabled },
     } = useContext(AppStateContext);
     const { userAddress } = useContext(UserDataContext);
     const { crocEnv, provider } = useContext(CrocEnvContext);
@@ -85,6 +85,10 @@ function RangeActionModal(props: propsIF) {
         useContext(CachedDataContext);
 
     const { mintSlippage, dexBalRange } = useContext(UserPreferenceContext);
+    // the DEX balance cannot be withdrawn on networks where the cold path was
+    // removed, so proceeds sent there would be stuck
+    const outputToDexBal =
+        dexBalRange.outputToDexBal.isEnabled && !swapAndMintDisabled;
     const {
         addPendingTx,
         addReceipt,
@@ -297,7 +301,7 @@ function RangeActionModal(props: propsIF) {
                     console.debug(`${removalPercentage}% to be removed.`);
                 try {
                     tx = await pool.burnAmbientAll([lowLimit, highLimit], {
-                        surplus: dexBalRange.outputToDexBal.isEnabled,
+                        surplus: outputToDexBal,
                     });
                     IS_LOCAL_ENV && console.debug(tx?.hash);
                     addPendingTx(tx?.hash);
@@ -326,7 +330,7 @@ function RangeActionModal(props: propsIF) {
                     liquidityToBurn,
                     [position.bidTick, position.askTick],
                     [lowLimit, highLimit],
-                    { surplus: dexBalRange.outputToDexBal.isEnabled },
+                    { surplus: outputToDexBal },
                 );
                 IS_LOCAL_ENV && console.debug(tx?.hash);
                 addPendingTx(tx?.hash);
@@ -411,7 +415,7 @@ function RangeActionModal(props: propsIF) {
                 tx = await pool.harvestRange(
                     [position.bidTick, position.askTick],
                     [lowLimit, highLimit],
-                    { surplus: dexBalRange.outputToDexBal.isEnabled },
+                    { surplus: outputToDexBal },
                 );
                 IS_LOCAL_ENV && console.debug(tx?.hash);
                 addPendingTx(tx?.hash);
@@ -704,7 +708,7 @@ function RangeActionModal(props: propsIF) {
                             fiatHarvestVal={usdRemovalValue}
                         />
                     )}
-                    <ExtraControls />
+                    {!swapAndMintDisabled && <ExtraControls />}
                     <div className={styles.extra_info_container}>
                         <div>
                             <span>Slippage Tolerange</span>
