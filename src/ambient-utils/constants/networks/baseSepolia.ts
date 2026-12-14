@@ -97,6 +97,7 @@ export const baseSepolia: NetworkIF = {
     displayName: 'Base Testnet',
     tokenPriceQueryAssetPlatform: undefined,
     vaultsEnabled: false,
+    swapAndMintDisabled: false,
     tempestApiNetworkName: '',
     fastLaneProtectionEnabled: false,
     topPools: [
