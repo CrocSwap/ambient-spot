@@ -1,6 +1,6 @@
 {
     "name": "ambient-spot",
-    "version": "4.1.7",
+    "version": "4.1.8",
     "private": true,
     "type": "module",
     "packageManager": "pnpm@11.0.0",
