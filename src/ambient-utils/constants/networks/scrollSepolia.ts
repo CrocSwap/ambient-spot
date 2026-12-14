@@ -82,6 +82,7 @@ export const scrollSepolia: NetworkIF = {
     displayName: 'Scroll Testnet',
     tokenPriceQueryAssetPlatform: undefined,
     vaultsEnabled: false,
+    swapAndMintDisabled: false,
     tempestApiNetworkName: '',
     fastLaneProtectionEnabled: false,
     topPools: [
