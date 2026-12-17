@@ -109,6 +109,7 @@ export const plumeLegacy: NetworkIF = {
     tokenPriceQueryAssetPlatform: 'plume',
     vaultsEnabled: false,
     swapAndMintDisabled: false,
+    sunsetNotice: undefined,
     tempestApiNetworkName: '',
     topPools,
     getGasPriceInGwei,

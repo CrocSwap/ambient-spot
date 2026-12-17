@@ -120,6 +120,7 @@ export const swellMainnet: NetworkIF = {
     tokenPriceQueryAssetPlatform: 'swell',
     vaultsEnabled: true,
     swapAndMintDisabled: false,
+    sunsetNotice: undefined,
     tempestApiNetworkName: 'swell',
     topPools,
     // priorityPool: [SWELL_TOKENS['KING'], SWELL_TOKENS['ETH']],

@@ -1,0 +1,39 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    background: var(--dark1);
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.container p {
+    color: var(--text1);
+    font-size: var(--header-size);
+    line-height: 22px;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.dontShowAgain {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text2);
+    font-size: var(--body-size);
+    cursor: pointer;
+}
+
+.dontShowAgain:hover,
+.dontShowAgain:focus-visible {
+    color: var(--accent1);
+    text-decoration: underline;
+}
