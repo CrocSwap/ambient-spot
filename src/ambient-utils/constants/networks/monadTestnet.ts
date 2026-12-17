@@ -95,6 +95,7 @@ export const monadTestnet: NetworkIF = {
     tokenPriceQueryAssetPlatform: 'monad',
     vaultsEnabled: false,
     swapAndMintDisabled: false,
+    sunsetNotice: undefined,
     tempestApiNetworkName: '',
     fastLaneProtectionEnabled: true,
     topPools: [

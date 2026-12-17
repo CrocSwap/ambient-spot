@@ -116,6 +116,7 @@ export const ethereumMainnet: NetworkIF = {
     // swap, cold and long proxies were removed from the DEX; only the
     // liquidity path (withdrawals) remains installed
     swapAndMintDisabled: true,
+    sunsetNotice: undefined,
     tempestApiNetworkName: 'ethereum',
     topPools,
     getGasPriceInGwei,
