@@ -120,6 +120,8 @@ export const scrollMainnet: NetworkIF = {
     // swap, cold and long proxies were removed from the DEX; only the
     // liquidity path (withdrawals) remains installed
     swapAndMintDisabled: true,
+    sunsetNotice:
+        'Ambient is ending support for Scroll and the Scroll network will go offline. Please withdraw your funds by December 31, 2026.',
     tempestApiNetworkName: 'scroll',
     topPools,
     priorityPool: [SCROLL_TOKENS['USDQ'], SCROLL_TOKENS['USDC']],

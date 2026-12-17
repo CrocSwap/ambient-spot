@@ -16,6 +16,7 @@ import './App.css';
 import GlobalPopup from './components/GlobalPopup/GlobalPopup';
 import GateWalletModal from './components/WalletModal/GateWalletModal';
 import SwapAndMintDisabledModal from './components/SwapAndMintDisabledModal/SwapAndMintDisabledModal';
+import NetworkSunsetModal from './components/NetworkSunsetModal/NetworkSunsetModal';
 import useKeyboardShortcuts from './hooks/useKeyboardShortcuts';
 import useKeyPress from './hooks/useKeyPress';
 
@@ -47,7 +48,18 @@ export default function App() {
         activeNetwork,
     } = useContext(AppStateContext);
     const { isUserConnected } = useContext(UserDataContext);
-    // chain the user dismissed the notice on; switching chains shows it again
+    // "got it" hides the sunset notice for this session; "don't show again"
+    // also records the chain in localStorage so later visits skip it
+    const sunsetNoticeHiddenKey = `network_sunset_notice_hidden_${activeNetwork.chainId}`;
+    const [sunsetNoticeClosedChain, setSunsetNoticeClosedChain] =
+        useState<string>();
+    const sunsetNoticeToShow =
+        sunsetNoticeClosedChain !== activeNetwork.chainId &&
+        localStorage.getItem(sunsetNoticeHiddenKey) !== 'true'
+            ? activeNetwork.sunsetNotice
+            : undefined;
+    // chain the user dismissed the notice on; switching chains shows it again.
+    // a sunsetting network's notice already covers disabled swaps and mints
     const [disabledNoticeDismissedChain, setDisabledNoticeDismissedChain] =
         useState<string>();
     const showSwapAndMintDisabledModal =
@@ -55,7 +67,8 @@ export default function App() {
         isUserConnected &&
         (currentLocation.startsWith('/swap') ||
             currentLocation.startsWith('/trade')) &&
-        disabledNoticeDismissedChain !== activeNetwork.chainId;
+        disabledNoticeDismissedChain !== activeNetwork.chainId &&
+        activeNetwork.sunsetNotice === undefined;
     const { platformName, skin } = useContext(BrandContext);
     const {
         sidebar: { toggle: toggleSidebar },
@@ -171,6 +184,20 @@ export default function App() {
                 {location.pathname !== '/' && <PageHeader />}
                 <RouteRenderer platformName={platformName} />
                 {isWalletModalOpen && <GateWalletModal />}
+                {sunsetNoticeToShow && (
+                    <NetworkSunsetModal
+                        networkName={activeNetwork.displayName}
+                        notice={sunsetNoticeToShow}
+                        swapAndMintDisabled={activeNetwork.swapAndMintDisabled}
+                        onClose={() =>
+                            setSunsetNoticeClosedChain(activeNetwork.chainId)
+                        }
+                        onDontShowAgain={() => {
+                            localStorage.setItem(sunsetNoticeHiddenKey, 'true');
+                            setSunsetNoticeClosedChain(activeNetwork.chainId);
+                        }}
+                    />
+                )}
                 {showSwapAndMintDisabledModal && (
                     <SwapAndMintDisabledModal
                         networkName={activeNetwork.displayName}
