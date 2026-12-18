@@ -223,9 +223,10 @@ export default function NetworkSelector(props: propsIF) {
             name: 'Scroll',
             logo: scrollLogo,
             custom: 0,
-            isExternal: false,
+            // Scroll is being sunset: only its own subdomain serves it in-app
+            isExternal: platformName !== 'scroll',
             testnet: false,
-            link: '',
+            link: 'https://scroll.ambient.finance/',
             condition: chainMap.has('0x82750'),
         },
         {
@@ -245,9 +246,10 @@ export default function NetworkSelector(props: propsIF) {
             name: 'Plume',
             logo: plumeLogo,
             custom: 0,
-            isExternal: false,
+            // Plume is being sunset: only its own subdomain serves it in-app
+            isExternal: platformName !== 'plume',
             testnet: false,
-            link: '',
+            link: 'https://plume.ambient.finance/',
             condition: chainMap.has('0x18232'),
         },
         {

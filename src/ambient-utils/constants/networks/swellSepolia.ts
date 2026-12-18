@@ -83,6 +83,7 @@ export const swellSepolia: NetworkIF = {
     tokenPriceQueryAssetPlatform: undefined,
     vaultsEnabled: false,
     swapAndMintDisabled: false,
+    sunsetNotice: undefined,
     tempestApiNetworkName: '',
     fastLaneProtectionEnabled: false,
     topPools: [

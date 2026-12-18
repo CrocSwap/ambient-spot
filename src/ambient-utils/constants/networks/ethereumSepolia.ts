@@ -92,6 +92,7 @@ export const ethereumSepolia: NetworkIF = {
     tokenPriceQueryAssetPlatform: undefined,
     vaultsEnabled: false,
     swapAndMintDisabled: false,
+    sunsetNotice: undefined,
     tempestApiNetworkName: '',
     topPools: [
         new TopPool(

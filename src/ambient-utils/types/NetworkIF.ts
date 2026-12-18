@@ -31,6 +31,8 @@ export interface NetworkIF {
     tokenPriceQueryAssetPlatform: string | undefined;
     vaultsEnabled: boolean;
     swapAndMintDisabled: boolean;
+    // shown once per browser until dismissed; undefined when the network is not being sunset
+    sunsetNotice: string | undefined;
     tempestApiNetworkName: string;
     chainSpec: ChainSpec;
     getGasPriceInGwei: (provider?: Provider) => Promise<number | undefined>;
