@@ -15,7 +15,7 @@
         "@reown/appkit-adapter-ethers": "^2.0.0",
         "d3": "^7.9.2",
         "d3fc": "^15.2.13",
-        "emoji-picker-react": "^5.1.4",
+        "emoji-picker-react": "^5.1.5",
         "ethers": "^6.17.0",
         "framer-motion": "^15.0.2",
         "modern-screenshot": "^4.7.0",
