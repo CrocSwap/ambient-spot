@@ -48,14 +48,11 @@ export default function App() {
         activeNetwork,
     } = useContext(AppStateContext);
     const { isUserConnected } = useContext(UserDataContext);
-    // "got it" hides the sunset notice for this session; "don't show again"
-    // also records the chain in localStorage so later visits skip it
-    const sunsetNoticeHiddenKey = `network_sunset_notice_hidden_${activeNetwork.chainId}`;
+    // dismissing hides the sunset notice only until the next page load
     const [sunsetNoticeClosedChain, setSunsetNoticeClosedChain] =
         useState<string>();
     const sunsetNoticeToShow =
-        sunsetNoticeClosedChain !== activeNetwork.chainId &&
-        localStorage.getItem(sunsetNoticeHiddenKey) !== 'true'
+        sunsetNoticeClosedChain !== activeNetwork.chainId
             ? activeNetwork.sunsetNotice
             : undefined;
     // chain the user dismissed the notice on; switching chains shows it again.
@@ -192,10 +189,6 @@ export default function App() {
                         onClose={() =>
                             setSunsetNoticeClosedChain(activeNetwork.chainId)
                         }
-                        onDontShowAgain={() => {
-                            localStorage.setItem(sunsetNoticeHiddenKey, 'true');
-                            setSunsetNoticeClosedChain(activeNetwork.chainId);
-                        }}
                     />
                 )}
                 {showSwapAndMintDisabledModal && (

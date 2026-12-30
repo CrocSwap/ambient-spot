@@ -6,3 +6,5 @@ minimumReleaseAge: 10080
 overrides:
     axios: ^1.15.2
     bn.js: 5.2.3
+    es-toolkit: ^1.53.1
+    semver@7: ^7.8.6
