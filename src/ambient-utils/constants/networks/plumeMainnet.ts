@@ -109,8 +109,10 @@ export const plumeMainnet: NetworkIF = {
     tokenPriceQueryAssetPlatform: 'plume',
     vaultsEnabled: true,
     swapAndMintDisabled: false,
-    sunsetNotice:
-        'Ambient will be sunsetting support for Plume. Please withdraw your funds.',
+    sunsetNotice: {
+        message:
+            'Ambient will be sunsetting support for Plume. Please withdraw your funds.',
+    },
     tempestApiNetworkName: 'plume',
     topPools,
     getGasPriceInGwei,

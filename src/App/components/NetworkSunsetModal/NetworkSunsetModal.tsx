@@ -1,3 +1,4 @@
+import { NetworkIF } from '../../../ambient-utils/types';
 import Button from '../../../components/Form/Button';
 import Modal from '../../../components/Global/Modal/Modal';
 import { SwapAndMintDisabledDetails } from '../SwapAndMintDisabledModal/SwapAndMintDisabledModal';
@@ -5,43 +6,33 @@ import styles from './NetworkSunsetModal.module.css';
 
 interface PropsIF {
     networkName: string;
-    notice: string;
+    notice: NonNullable<NetworkIF['sunsetNotice']>;
     swapAndMintDisabled: boolean;
     onClose: () => void;
-    onDontShowAgain: () => void;
 }
 
 export default function NetworkSunsetModal(props: PropsIF) {
-    const {
-        networkName,
-        notice,
-        swapAndMintDisabled,
-        onClose,
-        onDontShowAgain,
-    } = props;
+    const { networkName, notice, swapAndMintDisabled, onClose } = props;
 
     return (
         <Modal onClose={onClose} title={`${networkName} Support Ending`}>
             <div className={styles.container}>
-                <p>{notice}</p>
+                {notice.withdrawBy && (
+                    <p className={styles.deadline}>
+                        Final deadline to withdraw:{' '}
+                        <strong>{notice.withdrawBy}</strong>
+                    </p>
+                )}
+                <p>{notice.message}</p>
                 {swapAndMintDisabled && (
                     <SwapAndMintDisabledDetails networkName={networkName} />
                 )}
-                <div className={styles.actions}>
-                    <Button
-                        idForDOM='dismiss_network_sunset_notice_button'
-                        flat
-                        title='Got it'
-                        action={onClose}
-                    />
-                    <button
-                        id='hide_network_sunset_notice_button'
-                        className={styles.dontShowAgain}
-                        onClick={onDontShowAgain}
-                    >
-                        Don&apos;t show again
-                    </button>
-                </div>
+                <Button
+                    idForDOM='dismiss_network_sunset_notice_button'
+                    flat
+                    title='Got it'
+                    action={onClose}
+                />
             </div>
         </Modal>
     );

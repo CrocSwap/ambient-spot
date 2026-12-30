@@ -15,25 +15,17 @@
     line-height: 22px;
 }
 
-.actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
+.container .deadline {
     width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--negative);
+    border-radius: 4px;
 }
 
-.dontShowAgain {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text2);
-    font-size: var(--body-size);
-    cursor: pointer;
-}
-
-.dontShowAgain:hover,
-.dontShowAgain:focus-visible {
-    color: var(--accent1);
-    text-decoration: underline;
+.deadline strong {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--negative);
+    font-size: 1.5rem;
+    line-height: 1.75rem;
 }
